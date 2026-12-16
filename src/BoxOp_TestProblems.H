@@ -82,21 +82,24 @@ void f_nonRadialSphericalWaveInit_F(
     const Var<T, DIM, MEM>& a_Xcart,
     T a_gamma,
     double a_r0,
-    double a_r1)
+    double a_r1,
+    double a_centerFraction,
+    double a_radiusFraction)
 {
   const T p0 = c_TEST_P0;
   const T rho0 = c_TEST_RHO0;
   const T eps = 0.1;
 
-  // Put a compact spherical pulse halfway through the shell, in a direction
-  // that is not aligned with a cubed-sphere coordinate axis.
+  // Put a compact spherical pulse inside the shell, in a direction that is
+  // not aligned with a cubed-sphere coordinate axis. The defaults
+  // (center 0.5, radius 0.2) place it halfway through the shell.
   const T dirNorm = sqrt(0.9*0.9 + 0.4*0.4);
-  const T centerRadius = 0.5*(a_r0 + a_r1);
+  const T centerRadius = a_r0 + a_centerFraction*(a_r1 - a_r0);
   const T center[DIM] = {
       -0.9*centerRadius/dirNorm,
       -0.4*centerRadius/dirNorm,
       0.0};
-  const T waveRadius = 0.2*(a_r1 - a_r0);
+  const T waveRadius = a_radiusFraction*(a_r1 - a_r0);
   T displacement[DIM];
   T distance2 = 0.0;
   for (int dir = 0; dir < DIM; ++dir)
